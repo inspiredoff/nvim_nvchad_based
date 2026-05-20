@@ -23,8 +23,8 @@ local specs = {
     "folke/snacks.nvim", -- input provider
     "nvim-tree/nvim-web-devicons", -- icons support
 
-    -- AI provider support
-    "zbirenbaum/copilot.lua", -- for providers='copilot'
+    -- -- AI provider support
+    -- "zbirenbaum/copilot.lua", -- for providers='copilot'
 
     -- Markdown rendering
     {
@@ -46,9 +46,19 @@ local specs = {
       vk_copilot = {
         __inherited_from = "openai",
         endpoint = "https://api.copilot.vk.team/v1",
-        -- endpoint = "https://ai-proxy.vk.team/v1",
         model = "qwen3-coder",
-        -- timeout = 30000, -- Timeout in milliseconds
+        model_names = {
+          "qwen3-coder-plus",
+          "qwen3-coder-flash",
+          "qwen3.6",
+          "qwen3.5-397b-a17b",
+          "qwen3-235b-a22b",
+          "qwen3-32b",
+          "qwen-max",
+          "qwen-plus",
+          "qwen-turbo",
+          "qwen-flash",
+        },
         extra_request_body = {
           temperature = 0.75,
           max_tokens = 16384,
