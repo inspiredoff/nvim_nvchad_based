@@ -78,16 +78,7 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter",
-    opts = {
-      ensure_installed = {
-        "vim",
-        "lua",
-        "vimdoc",
-        "html",
-        "css",
-        "python",
-      },
-    },
+    "nvim-treesitter/nvim-treesitter-textobjects",
   },
   {
     "oribarilan/lensline.nvim",
@@ -119,6 +110,13 @@ return {
     opts = {
       -- Your setup opts here
     },
+  },
+  {
+    dir = "~/.config/nvim/lua/custom/python_logger", -- Укажите полный путь
+    lazy = true, -- Загружать сразу при запуске
+    config = function()
+      require("custom.python_logger") -- Подключаем логику
+    end,
   },
 }
 
