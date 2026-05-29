@@ -118,5 +118,12 @@ return {
       require("custom.python_logger") -- Подключаем логику
     end,
   },
+  {
+    "andymass/vim-matchup",
+    event = "BufReadPost",
+    init = function()
+      vim.g.matchup_matchparen_offscreen = { method = "popup" }
+    end,
+  },
 }
 
