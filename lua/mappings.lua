@@ -41,3 +41,14 @@ map("v", "gl", function() require("custom.python_logger").insert_python_log_vari
 map("n", "gl", function() require("custom.python_logger").log_variable_under_cursor() end, {desc = "logging"} )
 map("n", "gL", function() require("custom.python_logger").reset_count() end, {desc = "reset log counter"} )
 
+map("n", "<leader>gb", function() require("gitsigns").blame_line({ full = true }) end, { desc = "Git blame line" })
+map("n", "<leader>gB", function() require("gitsigns").toggle_current_line_blame() end, { desc = "Git toggle virtual blame" })
+map("n", "<leader>gp", function() require("gitsigns").preview_hunk() end, { desc = "Git preview hunk" })
+map("n", "<leader>gR", function() require("gitsigns").reset_buffer() end, { desc = "Git reset buffer" })
+map("n", "<leader>gs", function() require("gitsigns").stage_hunk() end, { desc = "Git stage hunk" })
+map("n", "<leader>gS", function() require("gitsigns").stage_buffer() end, { desc = "Git stage buffer" })
+map("n", "<leader>gu", function() require("gitsigns").undo_stage_hunk() end, { desc = "Git undo stage hunk" })
+map("n", "<leader>gd", function() require("gitsigns").diffthis() end, { desc = "Git diff this" })
+map("n", "]h", function() require("gitsigns").nav_hunk("next") end, { desc = "Next hunk" })
+map("n", "[h", function() require("gitsigns").nav_hunk("prev") end, { desc = "Prev hunk" })
+

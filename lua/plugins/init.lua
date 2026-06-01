@@ -80,14 +80,27 @@ return {
     "nvim-treesitter/nvim-treesitter",
     "nvim-treesitter/nvim-treesitter-textobjects",
   },
-  {
-    "oribarilan/lensline.nvim",
-    tag = "2.0.0", -- or: branch = 'release/2.x' for latest non-breaking updates
-    event = "LspAttach",
-    config = function()
-      require("lensline").setup()
-    end,
-  },
+  -- {
+  --   "oribarilan/lensline.nvim",
+  --   tag = "2.0.0", -- or: branch = 'release/2.x' for latest non-breaking updates
+  --   event = "LspAttach",
+  --   config = function()
+  --     require("lensline").setup {
+  --       profiles = {
+  --         {
+  --           name = "colorful",
+  --           providers = {
+  --             { name = "usages", enabled = true, highlight = "Function" },
+  --             { name = "last_author", enabled = true, highlight = "String" },
+  --           },
+  --           style = {
+  --             highlight = "Comment", -- fallback for providers without a highlight
+  --           },
+  --         },
+  --       },
+  --     }
+  --   end,
+  -- },
   {
     "kosayoda/nvim-lightbulb",
     config = function()
@@ -115,7 +128,7 @@ return {
     dir = "~/.config/nvim/lua/custom/python_logger", -- Укажите полный путь
     lazy = true, -- Загружать сразу при запуске
     config = function()
-      require("custom.python_logger") -- Подключаем логику
+      require "custom.python_logger" -- Подключаем логику
     end,
   },
   {

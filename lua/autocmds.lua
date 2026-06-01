@@ -64,3 +64,6 @@ autocmd("InsertEnter", {
   end,
 })
 
+vim.keymap.set("n", "p", "p`[v`]=")
+vim.keymap.set("n", "P", "P`[v`]=")
+

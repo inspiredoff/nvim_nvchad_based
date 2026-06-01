@@ -3,33 +3,26 @@ require("nvchad.configs.lspconfig").defaults()
 local servers = { "html", "cssls" }
 vim.lsp.enable(servers)
 
-vim.lsp.config("basedpyright", {
+vim.lsp.config("pyrefly", {
+  cmd = { "pyrefly", "lsp" },
   settings = {
-    basedpyright = {
-      analysis = {
+    pyrefly = {
+      python = {
         extraPaths = {
           "./app",
           "~/application/backend_common",
           "/home/inspiredoff/.cache/pypoetry/virtualenvs/tetrika-ZYoIW3hS-py3.13/lib/python3.13/site-packages",
         },
-        autoSearchPaths = true,
-        diagnosticMode = "workspace",
-        useLibraryCodeForTypes = true,
-        typeCheckingMode = "standard",
-        inlayHints = {
-          variableTypes = true,
-          callArgumentNames = true,
-          genericTypes = true,
-        },
       },
     },
   },
 })
-vim.lsp.enable "basedpyright"
+vim.lsp.enable "pyrefly"
 
 vim.lsp.enable "ruff"
 
 vim.lsp.config("mypy", {
+  cmd = { "dmypy", "run", "--" },
   settings = {
     mypy = {
       args = {

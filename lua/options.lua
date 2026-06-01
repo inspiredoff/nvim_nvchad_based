@@ -17,6 +17,7 @@ local o = vim.o
 o.cursorlineopt = "both" -- to enable cursorline!
 o.autoindent = true
 o.smartindent = true
+o.formatexpr = "v:lua.require'conform'.formatexpr()"
 vim.g.loaded_matchparen = 1
 
 
