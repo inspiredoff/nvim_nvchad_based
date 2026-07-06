@@ -21,6 +21,23 @@ local spec = {
     -- или через require("lint").linters.luacheck.args
     -- В данном случае, сделаем внутри opts:
     linters = {
+      mypy = {
+        args = {
+          "run",
+          "--timeout",
+          "50000",
+          "--",
+          "--show-column-numbers",
+          "--show-error-end",
+          "--hide-error-context",
+          "--no-color-output",
+          "--no-error-summary",
+          "--no-pretty",
+          "--explicit-package-bases",
+          "--mypy-path",
+          "app",
+        },
+      },
       luacheck = {
         args = {
           "--globals",
@@ -41,6 +58,10 @@ local spec = {
     require("lint").linters_by_ft = opts.linters_by_ft
 
     -- Настройка args для luacheck
+    if opts.linters and opts.linters.dmypy and opts.linters.dmypy.args then
+      require("lint").linters.mypy.args = opts.linters.dmypy.args
+    end
+
     if opts.linters and opts.linters.luacheck and opts.linters.luacheck.args then
       require("lint").linters.luacheck.args = opts.linters.luacheck.args
     end

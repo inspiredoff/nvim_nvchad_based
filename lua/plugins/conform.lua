@@ -10,25 +10,16 @@ local spec = {
   opts = {
     formatters_by_ft = {
       lua = { "stylua" },
-      python = { "ruff", "isort", "black" }, -- добавляем isort, ruff и black
+      python = { "ruff_format", "ruff_fix" },
       sql = { "pgformatter" },
     },
 
     formatters = {
-      black = {
-        prepend_args = {
-          "--fast",
-          "--line-length",
-          "120", -- соответствует line-length из pyproject.toml
-        },
+      ruff_format = {
+        args = { "format", "--line-length", "120", "--target-version", "py313", "--stdin-filename", "$FILENAME", "-" },
       },
-      isort = {
-        args = {
-          "--profile",
-          "black", -- профиль для совместимости с black
-          "--line-length",
-          "120", -- длина строки
-        },
+      ruff_fix = {
+        args = { "check", "--fix", "--line-length", "120", "--target-version", "py313", "--stdin-filename", "$FILENAME", "-" },
       },
       pgformatter = {
         command = "pg_format",

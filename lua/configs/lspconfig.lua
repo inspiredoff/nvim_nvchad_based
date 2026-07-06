@@ -3,38 +3,44 @@ require("nvchad.configs.lspconfig").defaults()
 local servers = { "html", "cssls" }
 vim.lsp.enable(servers)
 
-vim.lsp.config("pyrefly", {
-  cmd = { "pyrefly", "lsp" },
+vim.lsp.config("basedpyright", {
   settings = {
-    pyrefly = {
-      python = {
+    basedpyright = {
+      analysis = {
         extraPaths = {
           "./app",
           "~/application/backend_common",
           "/home/inspiredoff/.cache/pypoetry/virtualenvs/tetrika-ZYoIW3hS-py3.13/lib/python3.13/site-packages",
         },
+        autoSearchPaths = true,
+        -- diagnosticMode = "workspace",
+        useLibraryCodeForTypes = true,
+        typeCheckingMode = "standard",
+        inlayHints = {
+          variableTypes = true,
+          callArgumentNames = true,
+          genericTypes = true,
+        },
       },
     },
   },
 })
-vim.lsp.enable "pyrefly"
+
+vim.lsp.enable "basedpyright"
+
+vim.lsp.config("ruff", {
+  init_options = {
+    settings = {
+      lineLength = 120,
+      targetVersion = "py313",
+    },
+  },
+})
 
 vim.lsp.enable "ruff"
 
-vim.lsp.config("mypy", {
-  cmd = { "dmypy", "run", "--" },
-  settings = {
-    mypy = {
-      args = {
-        "--follow-imports",
-        "skip",
-        "--config-file",
-        "${mypy_ini_path}",
-      },
-    },
-  },
-})
-vim.lsp.enable "mypy"
+-- mypy LSP не работает: dmypy не реализует LSP-протокол.
+-- Типизация через basedpyright, линтинг mypy через nvim-lint (dmypy).
 
 vim.lsp.config("postgres_lsp", {
   cmd = { "postgres-language-server", "lsp-proxy" },
