@@ -67,7 +67,7 @@ return {
     },
   },
 
-  { import = "nvchad.blink.lazyspec" },
+
 
   {
     "stevearc/conform.nvim",

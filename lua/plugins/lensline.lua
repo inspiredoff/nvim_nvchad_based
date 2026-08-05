@@ -8,15 +8,15 @@ local specs = {
         {
           name = 'colorful',
           providers = {
-            {
-              name = "usages",
-              enabled = true,
-              include = { "refs" },
-              breakdown = true,
-              show_zero = true,
-              icon_for_single = "󰌹 ",
-              highlight = 'Function',
-            },
+            -- {
+            --   name = "usages",
+            --   enabled = true,
+            --   include = { "refs" },
+            --   breakdown = true,
+            --   show_zero = true,
+            --   icon_for_single = "󰌹 ",
+            --   highlight = 'Function',
+            -- },
             {
               name = "last_author",
               enabled = true,

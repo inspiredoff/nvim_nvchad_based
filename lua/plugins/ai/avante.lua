@@ -8,7 +8,7 @@ local specs = {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "MunifTanjim/nui.nvim",
-    "hrsh7th/nvim-cmp",
+    "saghen/blink.compat",
     "folke/snacks.nvim",
     "nvim-tree/nvim-web-devicons",
     "ibhagwan/fzf-lua",
@@ -40,14 +40,31 @@ local specs = {
   opts = {
     instructions_file = "avante.md",
     provider = "llm_proxy",
+    auto_suggestions_provider = "llm_proxy_suggest",
     providers = {
+      openai = {
+        hide_in_model_selector = true,
+      },
       llm_proxy = {
         __inherited_from = "openai",
         endpoint = "https://ai-proxy.vk.team/v1",
-        model = "qwen3-coder",
+        model = "glm-5.2",
+        api_key_name = "OPENAI_API_KEY",
+        hide_in_model_selector = false,
         extra_request_body = {
           temperature = 0.75,
           max_tokens = 16384,
+        },
+      },
+      llm_proxy_suggest = {
+        __inherited_from = "openai",
+        endpoint = "https://ai-proxy.vk.team/v1",
+        model = "deepseek-v4-flash",
+        api_key_name = "OPENAI_API_KEY",
+        hide_in_model_selector = true,
+        extra_request_body = {
+          temperature = 0.1,
+          max_tokens = 4096,
         },
       },
     },
@@ -60,7 +77,7 @@ local specs = {
       provider_opts = {},
       exclude_auto_select = {},
     },
-    behavior = {
+    behaviour = {
       auto_suggestions = true,
       minimize_diff = true,
       auto_focus_on_diff_view = true,

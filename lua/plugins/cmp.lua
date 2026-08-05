@@ -6,6 +6,7 @@ local spec = {
 
   opts = {
     sources = {
+      { name = 'avante' },
       { name = "nvim_lsp", priority = 1000 },
       { name = "buffer", priority = 500 },
       { name = "path", priority = 400 },
