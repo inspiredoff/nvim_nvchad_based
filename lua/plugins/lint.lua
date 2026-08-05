@@ -23,19 +23,12 @@ local spec = {
     linters = {
       mypy = {
         args = {
-          "run",
-          "--timeout",
-          "50000",
-          "--",
           "--show-column-numbers",
           "--show-error-end",
           "--hide-error-context",
           "--no-color-output",
           "--no-error-summary",
           "--no-pretty",
-          "--explicit-package-bases",
-          "--mypy-path",
-          "app",
         },
       },
       luacheck = {
@@ -57,18 +50,44 @@ local spec = {
   config = function(_, opts)
     require("lint").linters_by_ft = opts.linters_by_ft
 
-    -- Настройка args для luacheck
-    if opts.linters and opts.linters.dmypy and opts.linters.dmypy.args then
-      require("lint").linters.mypy.args = opts.linters.dmypy.args
+    if opts.linters and opts.linters.mypy and opts.linters.mypy.args then
+      require("lint").linters.mypy.args = opts.linters.mypy.args
     end
 
     if opts.linters and opts.linters.luacheck and opts.linters.luacheck.args then
       require("lint").linters.luacheck.args = opts.linters.luacheck.args
     end
 
+    -- Динамически находим mypy из poetry venv проекта
+    local cached_mypy_cmd = nil
+    local cached_cwd = nil
+
+    local function update_mypy_cmd()
+      local cwd = vim.fn.getcwd()
+      if cached_mypy_cmd and cached_cwd == cwd then
+        return
+      end
+      cached_cwd = cwd
+
+      local python_path = require("utils.poetry_python_path").get_poetry_python_path()
+      if python_path then
+        local mypy_path = python_path:gsub("/bin/python$", "/bin/mypy")
+        if vim.fn.executable(mypy_path) == 1 then
+          cached_mypy_cmd = mypy_path
+          require("lint").linters.mypy.cmd = cached_mypy_cmd
+          return
+        end
+      end
+      cached_mypy_cmd = "mypy"
+      require("lint").linters.mypy.cmd = cached_mypy_cmd
+    end
+
+    update_mypy_cmd()
+
     -- Автоматический запуск lint при событиях
     vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
       callback = function()
+        update_mypy_cmd()
         require("lint").try_lint()
       end,
     })
