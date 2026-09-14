@@ -1,4 +1,4 @@
----@type NvPluginSpec
+---@type NPluginSpec
 local specs = {
   "oribarilan/lensline.nvim",
   event = "LspAttach",
@@ -6,21 +6,21 @@ local specs = {
     require("lensline").setup {
       profiles = {
         {
-          name = 'colorful',
+          name = "colorful",
           providers = {
             -- {
             --   name = "usages",
             --   enabled = true,
             --   include = { "refs" },
-            --   breakdown = true,
-            --   show_zero = true,
+            --   breakdown = false,
+            --   show_zero = false,
             --   icon_for_single = "󰌹 ",
-            --   highlight = 'Function',
+            --   highlight = "Function",
             -- },
             {
               name = "last_author",
               enabled = true,
-              highlight = 'String',
+              highlight = "String",
             },
             {
               name = "diagnostics",
@@ -30,28 +30,64 @@ local specs = {
           },
           style = {
             separator = " / ",
-            -- highlight = "Comment",
             prefix = "┃ ",
             placement = "above",
             use_nerdfont = true,
             render = "all",
           },
         },
+        {
+          name = "focused",
+          providers = {
+            {
+              name = "usages",
+              enabled = true,
+              include = { "refs" },
+              breakdown = false,
+              show_zero = false,
+              icon_for_single = "󰌹 ",
+              highlight = "Function",
+            },
+            {
+              name = "last_author",
+              enabled = true,
+              highlight = "String",
+            },
+          },
+          style = {
+            separator = " / ",
+            prefix = "",
+            placement = "inline",
+            use_nerdfont = true,
+            render = "focused",
+          },
+        },
       },
       limits = {
         exclude_gitignored = true,
-        silence_lsp = true, -- suppress noisy LSP log messages (e.g., Pyright reference spam)
-        debug_mode = false, -- enable debug output for development, see CONTRIBUTE.md
-        max_lines = 5000,
-        max_lenses = 70,
+        max_lines = 1000,
+        max_lenses = 40,
       },
       provider_timeout_ms = 30000,
-      debounce_ms = 500,
+      debounce_ms = 800,
       focused_debounce_ms = 200,
       silence_lsp = true,
-      debug_mode = false, -- enable debug output for development, see CONTRIBUTE.md
+      debug_mode = false,
     }
   end,
+  keys = {
+    { "<leader>lv", "<cmd>LenslineToggleView<cr>", desc = "Toggle lensline" },
+    {
+      "<leader>lp",
+      function()
+        local current = require("lensline").get_active_profile()
+        local next = current == "colorful" and "focused" or "colorful"
+        require("lensline").switch_profile(next)
+        vim.notify("lensline: " .. next, vim.log.levels.INFO)
+      end,
+      desc = "Switch lensline profile",
+    },
+  },
 }
 return specs
 
