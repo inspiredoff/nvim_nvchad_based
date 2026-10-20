@@ -7,7 +7,7 @@ local spec = {
   cmd = nil,
 
   -- Можно указать файлы типа, для которых активен lint (опционально)
-  ft = { "lua", "python"},
+  ft = { "lua", "python" },
 
   -- Опции для настройки lint
   opts = {
@@ -80,6 +80,14 @@ local spec = {
       end
       cached_mypy_cmd = "mypy"
       require("lint").linters.mypy.cmd = cached_mypy_cmd
+      -- Громкий отказ вместо немого: если и venv-mypy, и системный mypy недоступны,
+      -- диагностика mypy просто исчезнет без объяснений
+      if vim.fn.executable(cached_mypy_cmd) ~= 1 then
+        vim.notify(
+          "mypy: poetry venv не найден, системный mypy тоже недоступен — mypy-линтинг отключён",
+          vim.log.levels.WARN
+        )
+      end
     end
 
     update_mypy_cmd()
@@ -95,4 +103,3 @@ local spec = {
 }
 
 return spec
-

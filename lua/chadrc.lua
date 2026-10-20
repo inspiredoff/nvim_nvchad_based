@@ -6,7 +6,7 @@
 local M = {}
 
 M.base46 = {
-  theme = "ashes",
+  theme = "melange",
 
   hl_override = {
     Comment = { italic = true },
@@ -14,14 +14,9 @@ M.base46 = {
   },
   transparency = false,
 
-  integrations = {
-    telescope = true,
-    nvimtree = true,
-    lsp = true,
-    cmp = true,
-    whichkey = true,
-    indent_blankline = true,
-  },
+  -- формат — массив имён (ipairs в base46): telescope/lsp/cmp и т.п. уже в фиксированном списке,
+  -- здесь нужны только те, которых там нет
+  integrations = { "neogit", "diffview" },
 }
 
 M.nvdash = {
