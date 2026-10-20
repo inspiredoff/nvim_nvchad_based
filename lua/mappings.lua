@@ -24,6 +24,8 @@ end)
 
 --Neogit
 map("n", "<leader>gr", "<Cmd>Neogit<CR>", { desc = " Neogit" })
+map("n", "<leader>gN", "<Cmd>Neogit cwd=%:p:h<CR>", { desc = " Neogit (dir of current file)" })
+map("n", "<leader>gD", "<Cmd>DiffviewFileHistory %<CR>", { desc = " file history (diffview)" })
 map("n", "<leader>gm", "<Cmd>:lua require('gitlab').choose_merge_request()<CR>", { desc = " choose_merge_request" })
 
 --Neotest
