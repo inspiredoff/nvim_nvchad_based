@@ -23,7 +23,7 @@ local spec = {
 
   opts = {
     signs = { section = { "", "" }, item = { "", "" } },
-    process_spinner = true, -- спиннер при долгих git-операциях
+    -- process_spinner = true, -- несовместим с текущей nvim 0.12.0-dev: nvim_echo не принимает key 'source' (спиннер.lua:69)
     auto_show_console_on = "error", -- консоль показывать только при ошибке
     commit_date_format = "%d.%m %H:%M", -- компактные даты в логе/статусе
     -- внутренний GitLab: ссылки на коммиты (o в commit view) и создание MR
