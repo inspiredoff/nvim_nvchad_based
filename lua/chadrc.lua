@@ -6,11 +6,24 @@
 local M = {}
 
 M.base46 = {
-  theme = "melange",
+  theme = "carbonfox",
 
   hl_override = {
     Comment = { italic = true },
     ["@comment"] = { italic = true },
+  },
+  -- hl_add (в отличие от hl_override) применяется безусловно — мерджится прямо
+  -- в defaults-интеграцию base46; hl_override действует только на группы,
+  -- уже существующие в теме, а @*.sql там нет.
+  -- SQL-подсветка (в т.ч. в инъекциях внутри Python-строк): языко-специфичные
+  -- группы @*.sql имеют приоритет над общими @* и не трогают подсветку Python.
+  -- Имена цветов — из палитры melange (base_30 в base46/themes/melange.lua)
+  hl_add = {
+    ["@keyword.sql"] = { fg = "yellow" }, -- SELECT, FROM, WHERE, ...
+    ["@keyword.operator.sql"] = { fg = "yellow" }, -- IN, AND, OR, UNION, ...
+    ["@type.sql"] = { fg = "orange" }, -- имена таблиц, CTE
+    ["@type.builtin.sql"] = { fg = "orange" }, -- int, text, timestamp, ...
+    ["@string.sql"] = { fg = "cyan" }, -- строковые литералы
   },
   transparency = false,
 
@@ -21,6 +34,10 @@ M.base46 = {
 
 M.nvdash = {
   load_on_startup = true,
+  -- случайный ASCII-арт при каждом открытии дашборда (арты — в lua/configs/nvdash.lua)
+  header = function()
+    return require("configs.nvdash").header()
+  end,
   buttons = {
     { txt = "  Find File", keys = "ff", cmd = "Telescope find_files" },
     { txt = "  Recent Files", keys = "fo", cmd = "Telescope oldfiles" },
@@ -29,6 +46,11 @@ M.nvdash = {
     { txt = "  Mappings", keys = "ch", cmd = "NvCheatsheet" },
     { txt = "  Neogit", keys = "gr", cmd = "Neogit" },
     { txt = " Gitlab mr", keys = "gm", cmd = ":lua require('gitlab').choose_merge_request()" },
+
+    -- статистика triforce и цитата дня — функции в lua/configs/nvdash.lua
+    -- (приветствие, дата и прогресс до зарплаты уехали в header-блок)
+    { txt = function() return require("configs.nvdash").triforce_stats() end, hl = "NvDashFooter", no_gap = true, content = "fit" },
+    { txt = function() return require("configs.nvdash").quote() end, hl = "NvDashFooter", no_gap = true, content = "fit" },
 
     { txt = "─", hl = "NvDashFooter", no_gap = true, rep = true },
 
